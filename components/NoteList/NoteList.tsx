@@ -6,14 +6,12 @@ import type { Note } from "@/types/note";
 import { deleteNote } from "@/lib/api";
 interface NoteListProps {
   notes: Note[];
-  onPageEmpty: () => void;
 }
-export default function NoteList({ notes, onPageEmpty }: NoteListProps) {
+export default function NoteList({ notes }: NoteListProps) {
   const client = useQueryClient();
   const remove = useMutation({
     mutationFn: (id: string) => deleteNote(id),
     onSuccess: () => {
-      if (notes.length === 1) onPageEmpty();
       return client.invalidateQueries({ queryKey: ["notes"] });
     },
   });
