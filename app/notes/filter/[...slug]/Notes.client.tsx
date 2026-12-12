@@ -41,12 +41,7 @@ export default function NotesClient({ tag }: { tag?: NoteTag }) {
       </header>
       {isLoading && <p>Loading, please wait...</p>}
       {isError && <p>Could not load notes.</p>}
-      {data && data.notes.length > 0 && (
-        <NoteList
-          notes={data.notes}
-          onPageEmpty={() => setPage((p) => Math.max(1, p - 1))}
-        />
-      )}
+      {data && data.notes.length > 0 && <NoteList notes={data.notes} />}
       {data && !data.notes.length && <p>No notes found.</p>}
     </div>
   );
